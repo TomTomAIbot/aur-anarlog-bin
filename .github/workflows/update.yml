@@ -17,14 +17,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Install release tools
-        run: pacman -Syu --noconfirm --needed git python github-cli
+        run: pacman -Syu --noconfirm --needed git python github-cli minisign dpkg
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           persist-credentials: false
       - name: Resolve stable release
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           id builder >/dev/null 2>&1 || useradd --create-home builder
           chown -R builder:builder "$GITHUB_WORKSPACE"
@@ -43,7 +41,7 @@ jobs:
           commit-message: Update anarlog-bin stable release
           title: Update anarlog-bin stable release
           body: |
-            Updates the version and checksums from upstream's packaging recipe. Changes to build instructions stop automation for manual review.
+            Updates pinned assets and checksums from Anarlog's stable update feed after verifying signatures and DEB identity. License changes stop automation for manual review.
 
             Build and package tests start automatically. A successful build merges this PR automatically; the merged recipe is then rebuilt and published to AUR. A failed check prevents automatic merging and publication.
       # Explicit dispatch starts tests for bot commits without a PAT or approval click.
