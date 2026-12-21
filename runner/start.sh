@@ -11,7 +11,7 @@ cd /state/runner
 if [ "${1:-}" = --register ]; then
   read -r ACTIONS_RUNNER_INPUT_TOKEN
   export ACTIONS_RUNNER_INPUT_TOKEN
-  exec ./config.sh --unattended --url https://github.com/ThomasHFWright/aur-anarlog-bin \
+  exec ./config.sh --unattended --url https://github.com/TomTomAIbot/aur-anarlog-bin \
     --name "$RUNNER_NAME" --labels "$RUNNER_LABEL" --work /work
 fi
 test -f .runner
